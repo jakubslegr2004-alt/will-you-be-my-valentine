@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <title>Budeš mojí Valentýnkou? ❤️</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.9);
+      padding: 40px 30px;
+      border-radius: 25px;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+      max-width: 400px;
+      animation: fadeIn 1.2s ease;
+    }
+
+    h1 {
+      color: #b3003b;
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      color: #444;
+      margin-bottom: 30px;
+      font-weight: normal;
+    }
+
+    .buttons {
+      position: relative;
+      height: 120px;
+    }
+
+    button {
+      font-size: 20px;
+      padding: 15px 35px;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+    }
+
+    .yes {
+      background: linear-gradient(135deg, #ff4d6d, #ff758f);
+      color: white;
+      box-shadow: 0 8px 20px rgba(255,77,109,0.4);
+    }
+
+    .no {
+      position: absolute;
+      background: #eee;
+      color: #333;
+      left: 50%;
+      top: 60px;
+      transform: translateX(-50%);
+    }
+
+    .heart {
+      position: absolute;
+      color: rgba(255,255,255,0.8);
+      font-size: 20px;
+      animation: floatUp 6s linear infinite;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes floatUp {
+      from {
+        transform: translateY(100vh) scale(1);
+        opacity: 1;
+      }
+      to {
+        transform: translateY(-10vh) scale(1.5);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Létající srdíčka -->
+  <script>
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.innerHTML = "❤️";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = (4 + Math.random() * 4) + "s";
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 8000);
+    }
+
+    setInterval(createHeart, 500);
+  </script>
+
+  <div class="card">
+    <h1>Ahoj lásko ❤️</h1>
+    <h2>
+      Od chvíle, kdy tě znám, je každý den hezčí.<br><br>
+      Tak jsem se tě chtěl zeptat…
+    </h2>
+
+    <h1>Budeš mojí Valentýnkou? 💌</h1>
+
+    <div class="buttons">
+      <button class="yes" onclick="yesClick()">ANO 💖</button>
+      <button class="no" id="noBtn">NE 🙃</button>
+    </div>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("noBtn");
+
+    noBtn.addEventListener("mouseover", () => {
+      const x = Math.random() * 250 - 125;
+      const y = Math.random() * 80;
+      noBtn.style.transform = `translate(${x}px, ${y}px)`;
+    });
+
+    function yesClick() {
+      document.body.innerHTML = `
+        <div style="
+          display:flex;
+          flex-direction:column;
+          align-items:center;
+          justify-content:center;
+          height:100vh;
+          background:linear-gradient(135deg,#ff758f,#ffb199);
+          color:white;
+          font-family:'Segoe UI',sans-serif;
+          text-align:center;
+          animation:fadeIn 1s ease;
+        ">
+          <h1 style="font-size:48px;">YESSS 🥰</h1>
+          <h2>Děkuju ❤️ Udělala jsi mě nejšťastnějším člověkem.</h2>
+        </div>
+      `;
+    }
+  </script>
+
+</body>
+</html>
+  
